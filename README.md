@@ -15,8 +15,10 @@ with "please send us your photos". The pages are in Polish.
 
 The guest house in the pictures is made up.
 
-**Not finished yet:** the owner's side (making links, looking through the photos, downloading a ZIP) comes next. The
-demo on the first page works without it.
+The person who asked for the photos has a view of their own: links and what came through each of them, a look at the
+photos, and one ZIP with a directory for every room.
+
+<img src="docs/panel.png" alt="The owner's view: a list of links, photos by room and a Download ZIP button" width="800">
 
 ## What happens to a photo
 
@@ -47,6 +49,13 @@ drawn from the files on the phone. An open demo that shows what was uploaded soo
 **Room is counted before the photo arrives.** Limits for a link, for all links and for the disk use the announced size.
 The demo has its own space and cannot fill the clients'.
 
+**The ZIP is made while it is being sent.** Nothing is written to the disk and its size is known from the start, so the
+browser shows how much is left. Photos are compressed already, so they are only put together.
+
+**Two locks on the owner's view.** [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/) asks for a
+code sent by e-mail, and [the app checks its signed token](src/lib/server/access.ts) on every request: a mistake in the
+settings there opens nothing. There are no passwords here to keep or to lose.
+
 ## Run it
 
 Node 22:
@@ -62,7 +71,8 @@ or Docker, at <http://localhost:3029>:
 docker compose up --build
 ```
 
-Settings are in [`.env.example`](.env.example). Behind a proxy set `ORIGIN` and `ADDRESS_HEADER`, and let it pass
+Settings are in [`.env.example`](.env.example). The owner's view is at `/panel`. In development it is open; in a build it is
+closed until the three `ACCESS_` settings are there, for an Access application on that path. Behind a proxy set `ORIGIN` and `ADDRESS_HEADER`, and let it pass
 requests of 6 MB. The [privacy page](src/routes/prywatnosc/+page.svelte) describes the server it was written for: change
 it before you put this anywhere else.
 
@@ -75,12 +85,13 @@ npx playwright install chromium && npm run test:e2e
 
 The unit tests send photos with [tus-js-client](https://github.com/tus/tus-js-client), a client that knows nothing of
 this server, and feed the check with damaged files. The browser tests cut the connection halfway, close the page halfway,
-and check every state with axe (WCAG 2.2 AA) and at 320 px.
+go from a new link to the ZIP, try to get into the owner's view without a token, and check every state with axe (WCAG 2.2 AA) and at 320 px.
 
 ## Built with
 
 SvelteKit 2, Svelte 5 and TypeScript, SQLite from Node itself, a strict Content Security Policy. Beside the fonts from
-Fontsource there is one runtime dependency, [sharp](https://sharp.pixelplumbing.com).
+Fontsource there are two runtime dependencies: [sharp](https://sharp.pixelplumbing.com) and
+[yazl](https://github.com/thejoshwolfe/yazl).
 
 The [first version](https://github.com/adahyto/photo-inbox/tree/a76f406), from 2019, was a small Express and MongoDB
 server that took any file from anyone.

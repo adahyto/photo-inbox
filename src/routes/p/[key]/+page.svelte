@@ -357,33 +357,4 @@
 	.counts li + li {
 		border-top: 1px solid var(--line);
 	}
-	dialog {
-		width: min(440px, calc(100% - 32px));
-		padding: 20px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--card);
-		color: inherit;
-	}
-	dialog[open] {
-		display: flex;
-		flex-direction: column;
-		gap: 14px;
-	}
-	dialog::backdrop {
-		background: rgb(31 42 36 / 0.5);
-	}
-	.choices {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-	}
-	.choices .btn {
-		flex: 1 1 140px;
-	}
-	.remove {
-		border-color: var(--error);
-		background: var(--error);
-		color: var(--on-accent);
-	}
 </style>

@@ -11,7 +11,8 @@ CREATE TABLE links (
 	demo INTEGER NOT NULL,
 	createdAt INTEGER NOT NULL,
 	expiresAt INTEGER NOT NULL,
-	deleteAt INTEGER NOT NULL
+	deleteAt INTEGER NOT NULL,
+	downloadedAt INTEGER
 ) STRICT;
 CREATE TABLE parts (
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,6 +45,15 @@ export type Link = {
 	createdAt: number;
 	expiresAt: number;
 	deleteAt: number;
+	/** Photos that were ready by then are in a ZIP that the owner has */
+	downloadedAt: number | null;
+};
+/** A link in the owner's list */
+export type LinkSummary = Link & {
+	ready: number;
+	unfinished: number;
+	bytes: number;
+	lastReadyAt: number | null;
 };
 export type Part = { id: number; name: string; hint: string; ready: number };
 export type Photo = {
@@ -116,6 +126,33 @@ export class Store {
 
 	link(key: string): Link | undefined {
 		return this.db.prepare('SELECT * FROM links WHERE key = ?').get(key) as Link | undefined;
+	}
+
+	/** The clients' links, the newest first. The demo's are nobody's to look at. */
+	clientLinks(): LinkSummary[] {
+		return this.db
+			.prepare(
+				`SELECT links.*, COUNT(readyAt) AS ready, COUNT(photos.id) - COUNT(readyAt) AS unfinished,
+				COALESCE(SUM(size) FILTER (WHERE readyAt IS NOT NULL), 0) AS bytes, MAX(readyAt) AS lastReadyAt
+				FROM links LEFT JOIN parts ON linkId = links.id LEFT JOIN photos ON partId = parts.id
+				WHERE demo = 0 GROUP BY links.id ORDER BY links.id DESC`
+			)
+			.all() as LinkSummary[];
+	}
+
+	clientLink(id: number): Link | undefined {
+		return this.db.prepare('SELECT * FROM links WHERE id = ? AND demo = 0').get(id) as
+			Link | undefined;
+	}
+
+	setDates(id: number, expiresAt: number, deleteAt: number) {
+		this.db
+			.prepare('UPDATE links SET expiresAt = ?, deleteAt = ? WHERE id = ?')
+			.run(expiresAt, deleteAt, id);
+	}
+
+	setDownloaded(id: number, at: number) {
+		this.db.prepare('UPDATE links SET downloadedAt = ? WHERE id = ?').run(at, id);
 	}
 
 	linkIds(): number[] {
