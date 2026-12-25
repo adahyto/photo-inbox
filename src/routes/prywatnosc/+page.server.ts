@@ -1,4 +1,4 @@
-import { inbox } from '$lib/server';
+import { inbox } from '#lib/server/index.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {

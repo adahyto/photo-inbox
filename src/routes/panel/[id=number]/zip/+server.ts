@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
-import { inbox } from '$lib/server';
-import { safeName } from '$lib/server/inbox';
-import { linkOr404 } from '$lib/server/panel';
-import { zipOf } from '$lib/server/zip';
+import { inbox } from '#lib/server/index.ts';
+import { safeName } from '#lib/server/inbox.ts';
+import { linkOr404 } from '#lib/server/panel.ts';
+import { zipOf } from '#lib/server/zip.ts';
 
 export const GET = async ({ params }) => {
 	const link = linkOr404(params.id);

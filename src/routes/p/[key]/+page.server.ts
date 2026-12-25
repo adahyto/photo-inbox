@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { inbox } from '$lib/server';
+import { inbox } from '#lib/server/index.ts';
 import type { PageServerLoad } from './$types';
 
 // Said by the server, so that the page reads the same before and after it starts, in any time zone

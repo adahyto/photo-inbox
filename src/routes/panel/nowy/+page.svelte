@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { DAYS } from '$lib/new-link';
+	import { DAYS } from '#lib/new-link.ts';
 
 	let { form } = $props();
 

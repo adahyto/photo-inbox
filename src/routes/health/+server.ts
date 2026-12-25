@@ -1,5 +1,4 @@
-import { json } from '@sveltejs/kit';
-import { inbox } from '$lib/server';
+import { inbox } from '#lib/server/index.ts';
 
 /** GET /health: the database answers, and whether there is room on the disk for more photos */
 export const GET = async () => {
@@ -7,12 +6,12 @@ export const GET = async () => {
 	try {
 		inbox().store.linkIds();
 		const acceptsPhotos = await inbox().hasRoom();
-		return json(
+		return Response.json(
 			{ status: 'ok', acceptsPhotos, uptimeSeconds: Math.round(process.uptime()) },
 			{ headers }
 		);
 	} catch (e) {
 		console.error('health', e);
-		return json({ status: 'error' }, { status: 503, headers });
+		return Response.json({ status: 'error' }, { status: 503, headers });
 	}
 };

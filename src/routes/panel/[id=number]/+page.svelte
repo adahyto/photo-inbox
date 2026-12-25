@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Icon from '$lib/components/Icon.svelte';
-	import LinkList from '$lib/components/LinkList.svelte';
-	import PartPhotos from '$lib/components/PartPhotos.svelte';
-	import { photos } from '$lib/words';
+	import Icon from '#lib/components/Icon.svelte';
+	import LinkList from '#lib/components/LinkList.svelte';
+	import PartPhotos from '#lib/components/PartPhotos.svelte';
+	import { photos } from '#lib/words.ts';
 
 	let { data } = $props();
 

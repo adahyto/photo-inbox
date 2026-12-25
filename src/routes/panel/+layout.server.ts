@@ -1,5 +1,5 @@
-import { inbox } from '$lib/server';
-import { onDay, stateOf } from '$lib/server/panel';
+import { inbox } from '#lib/server/index.ts';
+import { onDay, stateOf } from '#lib/server/panel.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = () => ({

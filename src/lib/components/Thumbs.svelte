@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Item } from '$lib/queue.svelte';
+	import type { Item } from '#lib/queue.svelte.ts';
 	import Icon from './Icon.svelte';
 
 	/** The first photos of a part, drawn small from the files on this phone; the server never gives them back */

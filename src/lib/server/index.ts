@@ -1,11 +1,10 @@
-import { env } from '$env/dynamic/private';
 import { readConfig } from './config.ts';
 import { Inbox } from './inbox.ts';
 
 let opened: Inbox | undefined;
 
 /** The one inbox of the running app */
-export const inbox = () => (opened ??= new Inbox(readConfig(env)));
+export const inbox = () => (opened ??= new Inbox(readConfig(process.env)));
 
 export function startSweeping() {
 	const sweep = () =>

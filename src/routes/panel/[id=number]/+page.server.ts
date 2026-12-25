@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import { inbox } from '$lib/server';
-import { atTime, linkOr404, onDay } from '$lib/server/panel';
+import { inbox } from '#lib/server/index.ts';
+import { atTime, linkOr404, onDay } from '#lib/server/panel.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, url }) => {

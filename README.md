@@ -89,7 +89,7 @@ go from a new link to the ZIP, try to get into the owner's view without a token,
 
 ## Built with
 
-SvelteKit 2, Svelte 5 and TypeScript, SQLite from Node itself, a strict Content Security Policy. Beside the fonts from
+SvelteKit 3, Svelte 5 and TypeScript, SQLite from Node itself, a strict Content Security Policy. Beside the fonts from
 Fontsource there are two runtime dependencies: [sharp](https://sharp.pixelplumbing.com) and
 [yazl](https://github.com/thejoshwolfe/yazl).
 
