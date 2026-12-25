@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, createPrivateKey, randomBytes, sign, type JsonWebKey } from 'node:crypto';
 import { mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -49,3 +49,26 @@ export const tusRequest = (method: string, headers: Record<string, string> = {},
 		body,
 		duplex: 'half'
 	} as RequestInit);
+
+const part = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
+
+/** A token as Cloudflare Access signs them, for owner@example.com until something else is said */
+export function accessToken(key: JsonWebKey, claims: object = {}, header: object = {}) {
+	const now = Math.floor(Date.now() / 1000);
+	const payload = {
+		aud: ['photos'],
+		iss: 'https://example.cloudflareaccess.com',
+		email: 'owner@example.com',
+		iat: now,
+		nbf: now,
+		exp: now + 3600,
+		...claims
+	};
+	const text = `${part({ alg: 'RS256', kid: 'k1', ...header })}.${part(payload)}`;
+	const signature = sign('RSA-SHA256', Buffer.from(text), createPrivateKey({ key, format: 'jwk' }));
+	return `${text}.${signature.toString('base64url')}`;
+}
+
+/** The public half, as published by Cloudflare */
+export const certsUrl = ({ kty, n, e }: JsonWebKey, kid = 'k1') =>
+	`data:application/json,${encodeURIComponent(JSON.stringify({ keys: [{ kty, n, e, kid }] }))}`;

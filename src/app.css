@@ -81,6 +81,13 @@ a {
 	padding-inline: 16px;
 }
 
+.wide {
+	width: 100%;
+	max-width: 1152px;
+	margin: 0 auto;
+	padding-inline: 16px;
+}
+
 .card {
 	background: var(--card);
 	border: 1px solid var(--line);
@@ -186,4 +193,34 @@ main:focus {
 .count.done {
 	color: var(--accent);
 	font-weight: 600;
+}
+
+dialog {
+	width: min(440px, calc(100% - 32px));
+	padding: 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--card);
+	color: inherit;
+}
+dialog[open] {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+dialog::backdrop {
+	background: rgb(31 42 36 / 0.5);
+}
+.choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.choices .btn {
+	flex: 1 1 140px;
+}
+.remove {
+	border-color: var(--error);
+	background: var(--error);
+	color: var(--on-accent);
 }

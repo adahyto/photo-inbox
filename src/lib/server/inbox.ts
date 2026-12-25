@@ -13,6 +13,7 @@ import {
 import { join } from 'node:path';
 import { checkPhoto } from './check.ts';
 import type { Config } from './config.ts';
+import { endOfDay } from './dates.ts';
 import { Refusal } from './refusal.ts';
 import { Store, type Link, type Photo } from './store.ts';
 
@@ -21,8 +22,11 @@ const HOUR = 3600_000;
 type Task = { stop: () => void; done: Promise<unknown> };
 export type Announced = { partId: number; sha256: string; name: string; size: number };
 
-/** The name for a file in a ZIP one day: no paths, no control characters */
-const safeName = (name: string) =>
+/** Days between the end of a link and the end of its photos */
+export const KEPT_DAYS = 30;
+
+/** The name of a file in the ZIP: no paths, no control characters */
+export const safeName = (name: string) =>
 	name
 		.normalize('NFC')
 		// eslint-disable-next-line no-control-regex -- these are what is taken out
@@ -202,6 +206,30 @@ export class Inbox {
 		}
 	}
 
+	/** Where a photo that has arrived is, or its small copy */
+	fileOf(photo: Photo, small = false): string {
+		return this.#file(photo, small ? 'thumb.webp' : photo.format!);
+	}
+
+	newLink(place: string, parts: { name: string; hint: string }[], days: number, now = Date.now()) {
+		const expiresAt = endOfDay(now, days);
+		return this.store.createLink(
+			{ place, parts, expiresAt, deleteAt: endOfDay(expiresAt, KEPT_DAYS) },
+			now
+		);
+	}
+
+	/** Also a link that has expired, for as long as it is here */
+	extend(link: Link, days: number, now = Date.now()) {
+		const expiresAt = endOfDay(Math.max(now, link.expiresAt), days);
+		this.store.setDates(link.id, expiresAt, endOfDay(expiresAt, KEPT_DAYS));
+	}
+
+	async deleteLink(id: number) {
+		this.store.deleteLink(id);
+		await rm(this.#dir(id), { recursive: true, force: true });
+	}
+
 	async deletePhoto(link: Link, id: string) {
 		await this.#alone(id, () => this.#remove(this.photo(link, id)));
 	}
@@ -218,10 +246,7 @@ export class Inbox {
 
 	/** Every minute, and at the start: what is past its date goes, with its files */
 	async sweep(now = Date.now()) {
-		for (const id of this.store.linksToDelete(now)) {
-			this.store.deleteLink(id);
-			await rm(this.#dir(id), { recursive: true, force: true });
-		}
+		for (const id of this.store.linksToDelete(now)) await this.deleteLink(id);
 		for (const photo of this.store.unfinished()) {
 			if (this.#tasks.has(photo.id)) continue;
 			if (photo.createdAt + this.config.partialHours * HOUR <= now) await this.#remove(photo);

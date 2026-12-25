@@ -1,9 +1,15 @@
 import { defineConfig, devices } from '@playwright/test';
+import { generateKeyPairSync } from 'node:crypto';
+import { certsUrl } from './tests/helpers';
 
 const PORT = Number(process.env.E2E_PORT ?? 4173);
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 /** The tests make links for clients straight in the app's database */
 process.env.DATA_DIR ??= `test-results/data-${PORT}-${Date.now()}`;
+/** The key that signs the owner's way in, as Cloudflare Access does in production */
+process.env.TEST_ACCESS_KEY ??= JSON.stringify(
+	generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ format: 'jwk' })
+);
 
 export default defineConfig({
 	testDir: 'tests/e2e',
@@ -31,7 +37,11 @@ export default defineConfig({
 			DATA_DIR: process.env.DATA_DIR,
 			BODY_SIZE_LIMIT: '6M',
 			DEMO_PER_HOUR: '100',
-			CONTACT_EMAIL: 'kontakt@example.com'
+			CONTACT_EMAIL: 'kontakt@example.com',
+			ACCESS_TEAM: 'example',
+			ACCESS_AUD: 'photos',
+			ACCESS_EMAILS: 'owner@example.com',
+			ACCESS_CERTS_URL: certsUrl(JSON.parse(process.env.TEST_ACCESS_KEY))
 		},
 		reuseExistingServer: !process.env.CI
 	}

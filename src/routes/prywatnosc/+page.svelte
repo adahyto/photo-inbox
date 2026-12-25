@@ -42,8 +42,9 @@
 	<h2>Jak długo</h2>
 	<p>
 		Dzień skasowania zdjęć jest podany na stronie z&nbsp;linkiem. Wtedy program usuwa zdjęcia, link
-		i&nbsp;zapisane przy nim dane. Do tego dnia można też usunąć zdjęcia samemu, przyciskiem na tej
-		samej stronie, także po wygaśnięciu linku. Zdjęcie, które nie doszło do końca, znika po {data.partialHours}
+		i&nbsp;zapisane przy nim dane. Gdy przedłużam link, przesuwa się też dzień skasowania; aktualny
+		jest zawsze na tej samej stronie. Do tego dnia można też usunąć zdjęcia samemu, przyciskiem na
+		tej samej stronie, także po wygaśnięciu linku. Zdjęcie, które nie doszło do końca, znika po {data.partialHours}
 		godzinach. Zdjęć nie ma w&nbsp;kopiach zapasowych.
 	</p>
 
@@ -62,10 +63,11 @@
 
 	<h2>Ciasteczka, statystyki i&nbsp;logi</h2>
 	<p>
-		Strona nie zapisuje ciasteczek, nie liczy odwiedzin i&nbsp;nie wczytuje niczego z&nbsp;innych
-		serwerów. Serwer nie prowadzi dziennika odwiedzin. Gdy wystąpi błąd techniczny, w&nbsp;dzienniku
-		błędów może się znaleźć adres IP i&nbsp;adres strony; służy to działaniu i&nbsp;bezpieczeństwu
-		strony (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;f RODO).
+		Strona nie zapisuje ciasteczek osobom, które wysyłają zdjęcia, nie liczy odwiedzin i&nbsp;nie
+		wczytuje niczego z&nbsp;innych serwerów. Ciasteczko logowania dostaje tylko właściciel, przy
+		wejściu do swojego widoku zdjęć. Serwer nie prowadzi dziennika odwiedzin. Gdy wystąpi błąd
+		techniczny, w&nbsp;dzienniku błędów może się znaleźć adres IP i&nbsp;adres strony; służy to
+		działaniu i&nbsp;bezpieczeństwu strony (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;f RODO).
 	</p>
 
 	<h2>Gdzie są zdjęcia</h2>
