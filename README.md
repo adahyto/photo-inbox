@@ -7,6 +7,9 @@ deleted on a date the client knows from the start.
 It was made for [rezerwi.pl](https://rezerwi.pl), a booking system for small places to stay, where a new site starts
 with "please send us your photos". The pages are in Polish.
 
+**[Try the demo](https://zdjecia.rezerwi.pl)**: up to 10 photos of 10 MB. Nobody sees them and they are deleted after
+15 minutes.
+
 <p>
 	<img src="docs/choose.png" alt="The page on a phone: a section with an Add photos button for each room" width="260">
 	<img src="docs/sending.png" alt="18 of 30 photos sent, no internet, the rest will go by itself" width="260">
