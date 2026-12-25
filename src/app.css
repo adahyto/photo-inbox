@@ -1,0 +1,189 @@
+/* "Las i len" (forest and linen), the look of rezerwi.pl: dark green on linen, one colour for what can be pressed */
+:root {
+	--bg: #f6f1e7;
+	--card: #fffdf8;
+	--fg: #1f2a24;
+	--muted: #55605a; /* 5.8:1 on --bg: not lighter */
+	--line: #d9d1c2;
+	--field: #7d7a70; /* a field's border, 3.7:1 on --bg */
+	--accent: #234d3a;
+	--on-accent: #fffdf8;
+	--tint: #e6ecdf;
+	--notice: #fff3d1;
+	--notice-line: #e2c66d;
+	--error: #a33a2b;
+	--focus: #1f6fa8;
+	--radius: 4px;
+	--f-text: 'Source Sans 3 Variable', system-ui, sans-serif;
+	--f-head: 'Source Serif 4 Variable', Georgia, serif;
+	color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+	font: 400 1.0625rem/1.5 var(--f-text);
+}
+
+h1,
+h2 {
+	margin: 0;
+	font-family: var(--f-head);
+	font-weight: 600;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: 2.125rem;
+}
+
+h2 {
+	font-size: 1.3125rem;
+	line-height: 1.2;
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+p {
+	margin: 0;
+}
+
+strong {
+	font-weight: 600;
+}
+
+a {
+	color: var(--accent);
+	text-underline-offset: 3px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.container {
+	width: 100%;
+	max-width: 640px;
+	margin: 0 auto;
+	padding-inline: 16px;
+}
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	padding: 0 20px;
+	border: 1px solid var(--accent);
+	border-radius: var(--radius);
+	background: var(--card);
+	color: var(--accent);
+	font: 600 1.0625rem/1.2 var(--f-text);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.btn.main {
+	background: var(--accent);
+	color: var(--on-accent);
+}
+
+.link {
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--accent);
+	font: 600 1rem/1.2 var(--f-text);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.danger {
+	color: var(--error);
+}
+
+.lead {
+	font-size: 1.125rem;
+	color: var(--muted);
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding-block: 24px 32px;
+}
+
+.hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.skip {
+	position: absolute;
+	left: -999px;
+	padding: 12px 16px;
+	background: var(--card);
+}
+
+.skip:focus {
+	left: 8px;
+	top: 8px;
+	z-index: 1;
+}
+
+main:focus {
+	outline: none;
+}
+
+.row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.count {
+	white-space: nowrap;
+	color: var(--muted);
+}
+
+.count.done {
+	color: var(--accent);
+	font-weight: 600;
+}
