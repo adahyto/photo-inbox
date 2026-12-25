@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import Icon from '$lib/components/Icon.svelte';
-	import PickPhotos from '$lib/components/PickPhotos.svelte';
-	import Problems from '$lib/components/Problems.svelte';
-	import SendingPart from '$lib/components/SendingPart.svelte';
-	import { Queue } from '$lib/queue.svelte';
-	import { names, ofPhotos, photos } from '$lib/words';
+	import Icon from '#lib/components/Icon.svelte';
+	import PickPhotos from '#lib/components/PickPhotos.svelte';
+	import Problems from '#lib/components/Problems.svelte';
+	import SendingPart from '#lib/components/SendingPart.svelte';
+	import { Queue } from '#lib/queue.svelte.ts';
+	import { names, ofPhotos, photos } from '#lib/words.ts';
 
 	let { data } = $props();
 
@@ -53,7 +53,7 @@
 
 	async function ended() {
 		const sent = queue.sent;
-		await invalidateAll().catch(() => {});
+		await refreshAll().catch(() => {});
 		adding = false;
 		void lock?.release();
 		if (sent) said = `Wysyłanie zakończone. ${title}.`;
@@ -82,7 +82,7 @@
 		removeFailed = !answer?.ok;
 		if (!removeFailed) {
 			queue.items = [];
-			await invalidateAll();
+			await refreshAll();
 			said = 'Zdjęcia zostały usunięte.';
 			dialog?.close();
 		}

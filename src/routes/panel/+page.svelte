@@ -1,5 +1,5 @@
 <script lang="ts">
-	import LinkList from '$lib/components/LinkList.svelte';
+	import LinkList from '#lib/components/LinkList.svelte';
 </script>
 
 <svelte:head><title>Zdjęcia od klientów</title></svelte:head>

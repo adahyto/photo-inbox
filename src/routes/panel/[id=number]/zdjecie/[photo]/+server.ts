@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { readFile } from 'node:fs/promises';
-import { inbox } from '$lib/server';
-import { linkOr404 } from '$lib/server/panel';
+import { inbox } from '#lib/server/index.ts';
+import { linkOr404 } from '#lib/server/panel.ts';
 
 /** A photo, or its small copy with ?maly */
 export const GET = async ({ params, url }) => {

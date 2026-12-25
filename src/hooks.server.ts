@@ -1,7 +1,7 @@
-import type { Handle, ServerInit } from '@sveltejs/kit';
-import { dev } from '$app/environment';
-import { inbox, startSweeping } from '$lib/server';
-import { isOwner } from '$lib/server/access';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+import { dev } from '$app/env';
+import { inbox, startSweeping } from '#lib/server/index.ts';
+import { isOwner } from '#lib/server/access.ts';
 
 export const init: ServerInit = () => startSweeping();
 

@@ -1,5 +1,5 @@
-import { inbox } from '$lib/server';
-import { head, options, patch, remove, reply } from '$lib/server/tus';
+import { inbox } from '#lib/server/index.ts';
+import { head, options, patch, remove, reply } from '#lib/server/tus.ts';
 
 export const OPTIONS = () => options(inbox().config.limits.photoBytes);
 export const HEAD = ({ params, request }) => head(inbox(), params.key, params.id, request);

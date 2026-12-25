@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { inbox } from '$lib/server';
-import { newDemo } from '$lib/server/demo';
+import { inbox } from '#lib/server/index.ts';
+import { newDemo } from '#lib/server/demo.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { describe, type Limits, type Problem } from '$lib/problems';
-	import type { Item } from '$lib/queue.svelte';
-	import { names } from '$lib/words';
+	import { describe, type Limits, type Problem } from '#lib/problems.ts';
+	import type { Item } from '#lib/queue.svelte.ts';
+	import { names } from '#lib/words.ts';
 
 	let { items, limits }: { items: Item[]; limits: Limits } = $props();
 

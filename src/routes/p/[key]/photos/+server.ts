@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { inbox } from '$lib/server';
+import { inbox } from '#lib/server/index.ts';
 
 /** "Delete all my photos": works for as long as they are here, also after the link has expired */
 export const DELETE = async ({ params }) => {

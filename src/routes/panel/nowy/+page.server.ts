@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { readNewLink } from '$lib/new-link';
-import { inbox } from '$lib/server';
+import { readNewLink } from '#lib/new-link.ts';
+import { inbox } from '#lib/server/index.ts';
 import type { Actions } from './$types';
 
 export const actions: Actions = {

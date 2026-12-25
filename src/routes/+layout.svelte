@@ -3,7 +3,7 @@
 	import '@fontsource-variable/source-serif-4/wght.css';
 	import '../app.css';
 	import { page } from '$app/state';
-	import Header from '$lib/components/Header.svelte';
+	import Header from '#lib/components/Header.svelte';
 
 	let { data, children } = $props();
 </script>

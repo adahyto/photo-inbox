@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Limits } from '$lib/problems';
-	import type { Item } from '$lib/queue.svelte';
+	import type { Limits } from '#lib/problems.ts';
+	import type { Item } from '#lib/queue.svelte.ts';
 	import PickPhotos from './PickPhotos.svelte';
 	import Problems from './Problems.svelte';
 	import Thumbs from './Thumbs.svelte';
